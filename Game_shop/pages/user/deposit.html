@@ -1,0 +1,123 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <title>Nạp tiền vào tài khoản - ShopGame</title>
+    <link rel="stylesheet" href="../../assets/vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body { background-color: #f4f7f6; }
+        .dashboard-card { border-radius: 15px; border: none; }
+        .nav-pills .nav-link { color: #495057; font-weight: bold; border-radius: 10px; margin-bottom: 5px; transition: 0.2s; }
+        .nav-pills .nav-link.active { background-color: #3ee4db; color: #000 !important; }
+        .nav-pills .nav-link:hover:not(.active) { background-color: #e9ecef; }
+    </style>
+</head>
+<body>
+    <div class="container mt-4 mb-3">
+        <a href="../../index.html" class="text-decoration-none text-dark fw-bold fs-5">
+            <i class="fas fa-arrow-left me-2"></i>Quay lại trang chủ
+        </a>
+    </div>
+
+    <div class="container mb-5" style="max-width: 1300px;">
+        <div class="row g-4">
+            
+            <div class="col-12 col-lg-3">
+                <div class="card dashboard-card shadow-sm p-3 h-100">
+                    <div class="text-center mb-4 mt-2">
+                        <i class="fas fa-user-circle text-secondary" style="font-size: 5rem;"></i>
+                        <h4 id="display-username" class="fw-bold mt-2 text-dark">Đang tải...</h4>
+                        <span class="badge bg-success rounded-pill px-3 py-1">Thành viên VIP</span>
+                    </div>
+                    <hr class="text-secondary">
+                    
+                    <div class="nav flex-column nav-pills">
+                        <a href="profile.html" class="nav-link text-start py-3 text-dark">
+                            <i class="fas fa-id-card me-2 w-25 text-center"></i>Hồ sơ cá nhân
+                        </a>
+                        <a href="deposit.html" class="nav-link active text-start py-3 text-dark">
+                            <i class="fas fa-wallet me-2 w-25 text-center"></i>Nạp tiền vào web
+                        </a>
+                        <a href="deposit-history.html" class="nav-link text-start py-3 text-dark">
+                            <i class="fas fa-file-invoice-dollar me-2 w-25 text-center"></i>Lịch sử nạp tiền
+                        </a>
+                        <a href="history.html" class="nav-link text-start py-3 text-dark">
+                            <i class="fas fa-history me-2 w-25 text-center"></i>Lịch sử mua nick
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-9">
+                <div class="card dashboard-card shadow-sm p-4 p-md-5 h-100">
+                    <h3 class="fw-bold mb-4" style="color: #2bd0d0;">NẠP TIỀN VÀO TÀI KHOẢN</h3>
+                    
+                    <div class="alert border-0 shadow-sm mb-4 text-dark" style="background-color: #d1ecf1;">
+                        <i class="fas fa-info-circle me-2 text-info"></i>Tỷ giá nạp thẻ cào là 1:1 (Không bị trừ chiết khấu).
+                    </div>
+
+                    <form>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="fw-bold text-secondary mb-2">Loại thẻ</label>
+                                <select class="form-select fw-bold py-2 border-secondary">
+                                    <option selected>-- Chọn nhà mạng --</option>
+                                    <option value="viettel">Viettel</option>
+                                    <option value="vinaphone">Vinaphone</option>
+                                    <option value="mobifone">Mobifone</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="fw-bold text-secondary mb-2">Mệnh giá</label>
+                                <select class="form-select fw-bold py-2 border-secondary">
+                                    <option selected>-- Chọn mệnh giá thẻ --</option>
+                                    <option value="50000">50,000đ</option>
+                                    <option value="100000">100,000đ</option>
+                                    <option value="200000">200,000đ</option>
+                                    <option value="500000">500,000đ</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="fw-bold text-secondary mb-2">Mã thẻ </label>
+                                <input type="text" class="form-control py-2 border-secondary" placeholder="Nhập mã số dưới lớp tráng bạc">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="fw-bold text-secondary mb-2">Số Seri</label>
+                                <input type="text" class="form-control py-2 border-secondary" placeholder="Nhập chuỗi số Seri in trên thẻ">
+                            </div>
+                        </div>
+                        
+                        <div class="text-center mt-4">
+                            <button type="button" class="btn fw-bold text-white px-5 py-3 shadow-sm button-hover" style="background-color: #d35400; border-radius: 10px;" onclick="alert('Hệ thống đang xử lý thẻ của bạn. Vui lòng chờ 1-3 phút!')">
+                                <i class="fas fa-paper-plane me-2"></i>NẠP THẺ NGAY
+                            </button>
+                        </div>
+                    </form>
+                    
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const username = localStorage.getItem('username');
+
+            if (isLoggedIn !== 'true') {
+                alert("Vui lòng đăng nhập để xem thông tin!");
+                window.location.href = "../auth/login.html";
+            } else {
+                const displayEl = document.getElementById('display-username');
+                if(displayEl) displayEl.innerText = username;
+            }
+        });
+    </script>
+    <script src="../../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="../../assets/js/config.js"></script>
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/main.js?v=3"></script>
+</body>
+</html>

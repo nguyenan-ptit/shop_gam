@@ -1,0 +1,71 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <title>Đăng Ký - ShopGame</title>
+    <link rel="stylesheet" href="../../assets/vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body { background-color: #f4f7f6; }
+        .auth-card { border-radius: 15px; border: none; }
+        .auth-input:focus { border-color: #3ee4db; box-shadow: 0 0 0 0.25rem rgba(62, 228, 219, 0.25); }
+    </style>
+</head>
+<body>
+    <div class="container d-flex justify-content-center align-items-center" style="min-height: 100vh; padding: 40px 0;">
+        <div class="col-12 col-md-6 col-lg-5">
+            
+            <div class="mb-3 text-center">
+                <a href="../../index.html" class="text-decoration-none text-dark fw-bold fs-4">
+                    <i class="fas fa-gamepad me-2" style="color: #2bd0d0;"></i>ShopGame
+                </a>
+            </div>
+
+            <div class="card auth-card shadow-lg p-4 p-md-5">
+                <h3 class="fw-bold text-center mb-4">TẠO TÀI KHOẢN</h3>
+                
+                <form action="login.html"> <div class="mb-3">
+                        <label class="form-label fw-bold text-secondary">Họ và Tên</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-end-0"><i class="fas fa-id-card text-muted"></i></span>
+                            <input type="text" class="form-control auth-input border-start-0 ps-0" placeholder="VD: Nguyễn Văn A" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-secondary">Tên đăng nhập</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-end-0"><i class="fas fa-user text-muted"></i></span>
+                            <input type="text" class="form-control auth-input border-start-0 ps-0" placeholder="Viết liền không dấu" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-secondary">Mật khẩu</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-end-0"><i class="fas fa-lock text-muted"></i></span>
+                            <input type="password" class="form-control auth-input border-start-0 ps-0" placeholder="Tạo mật khẩu" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-secondary">Xác nhận mật khẩu</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-end-0"><i class="fas fa-check-circle text-muted"></i></span>
+                            <input type="password" class="form-control auth-input border-start-0 ps-0" placeholder="Nhập lại mật khẩu" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-lg w-100 fw-bold text-white shadow-sm mb-3" style="background-color: #2bd0d0;">
+                        ĐĂNG KÝ NGAY
+                    </button>
+                </form>
+
+                <div class="text-center text-secondary">
+                    Đã có tài khoản? <a href="login.html" class="text-decoration-none fw-bold" style="color: #3ee4db;">Đăng nhập</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

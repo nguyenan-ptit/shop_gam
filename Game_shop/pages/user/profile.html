@@ -1,0 +1,149 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <title>Hồ sơ cá nhân - ShopGame</title>
+    <link rel="stylesheet" href="../../assets/vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body {
+            background-color: #f4f7f6;
+        }
+
+        .dashboard-card {
+            border-radius: 15px;
+            border: none;
+        }
+
+        .nav-pills .nav-link {
+            color: #495057;
+            font-weight: bold;
+            border-radius: 10px;
+            margin-bottom: 5px;
+            transition: 0.2s;
+        }
+
+        .nav-pills .nav-link.active {
+            background-color: #3ee4db;
+            color: #000 !important;
+        }
+
+        .nav-pills .nav-link:hover:not(.active) {
+            background-color: #e9ecef;
+        }
+
+        .balance-text {
+            color: #27ae60;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container mt-4 mb-3">
+        <a href="../../index.html" class="text-decoration-none text-dark fw-bold fs-5">
+            <i class="fas fa-arrow-left me-2"></i>Quay lại trang chủ
+        </a>
+    </div>
+
+    <div class="container mb-5" style="max-width: 1300px;">
+        <div class="row g-4">
+
+            <div class="col-12 col-lg-3">
+                <div class="card dashboard-card shadow-sm p-3 h-100 text-center">
+                    <div class="mb-4 mt-2">
+                        <i class="fas fa-user-circle text-secondary" style="font-size: 5rem;"></i>
+                        <h4 id="display-username" class="fw-bold mt-2 text-dark">Đang tải...</h4>
+                        <div class="mb-2">
+                            <span class="badge bg-success rounded-pill px-3 py-1">Thành viên VIP</span>
+                        </div>
+                        <div class="p-2 rounded-3 bg-light border">
+                            <small class="text-secondary fw-bold text-uppercase">Số dư của tôi</small>
+                            <div class="fs-5 balance-text" id="sidebar-balance">0đ</div>
+                        </div>
+                    </div>
+                    <hr class="text-secondary">
+
+                    <div class="nav flex-column nav-pills">
+                        <a href="profile.html" class="nav-link active text-start py-3 text-dark">
+                            <i class="fas fa-id-card me-2 w-25 text-center"></i>Hồ sơ cá nhân
+                        </a>
+                        <a href="deposit.html" class="nav-link text-start py-3 text-dark">
+                            <i class="fas fa-wallet me-2 w-25 text-center"></i>Nạp tiền vào web
+                        </a>
+                        <a href="deposit-history.html" class="nav-link text-start py-3 text-dark">
+                            <i class="fas fa-file-invoice-dollar me-2 w-25 text-center"></i>Lịch sử nạp tiền
+                        </a>
+                        <a href="history.html" class="nav-link text-start py-3 text-dark">
+                            <i class="fas fa-history me-2 w-25 text-center"></i>Lịch sử mua nick
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-9">
+                <div class="card dashboard-card shadow-sm p-4 p-md-5 h-100">
+                    <h3 class="fw-bold mb-4" style="color: #2bd0d0;">HỒ SƠ CÁ NHÂN</h3>
+                    <form>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold text-secondary">Tên đăng nhập</label>
+                                <input type="text" id="input-username" class="form-control bg-light fw-bold" readonly>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold text-secondary">Số dư hiện tại</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i
+                                            class="fas fa-coins text-warning"></i></span>
+                                    <input type="text" id="input-balance"
+                                        class="form-control bg-light fw-bold text-success" readonly>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-secondary">Số điện thoại</label>
+                            <input type="text" id="input-phone" class="form-control fw-bold" value="">
+                        </div>
+
+                        <hr class="my-4">
+                        <h5 class="fw-bold mb-3 text-warning"><i class="fas fa-key me-2"></i>Đổi mật khẩu</h5>
+                        <div class="mb-3">
+                            <label for="input-current-password" class="form-label fw-bold text-secondary">Mật khẩu hiện tại</label>
+                            <input type="password" id="input-current-password" class="form-control" placeholder="Nhập mật khẩu hiện tại">
+                            <div id="error-current-password" class="form-text text-danger d-none"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="input-new-password" class="form-label fw-bold text-secondary">Mật khẩu mới</label>
+                            <input type="password" id="input-new-password" class="form-control" placeholder="Nhập mật khẩu mới">
+                            <div id="error-new-password" class="form-text text-danger d-none"></div>
+                        </div>
+                        <div class="mb-4">
+                            <label for="input-confirm-password" class="form-label fw-bold text-secondary">Nhập lại mật khẩu mới</label>
+                            <input type="password" id="input-confirm-password" class="form-control" placeholder="Nhập lại mật khẩu mới">
+                            <div id="error-confirm-password" class="form-text text-danger d-none"></div>
+                            <div id="password-update-message" class="form-text d-none"></div>
+                        </div>
+                        <button id="btn-save-profile" type="button" class="btn fw-bold text-dark px-5 py-2 shadow-sm"
+                            style="background-color: #3ee4db;">
+                            CẬP NHẬT THÔNG TIN
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="../../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="../../assets/js/config.js"></script>
+    <script src="../../assets/js/api.js"></script>
+    <script>
+        // User pages don't need the product list auto-init from main.js.
+        globalThis.__APP_PAGE__ = { disableAutoListInit: true };
+    </script>
+    <script src="../../assets/js/main.js?v=6"></script>
+</body>
+
+</html>

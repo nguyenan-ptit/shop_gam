@@ -1,0 +1,114 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <title>Đăng Nhập - ShopGame</title>
+    <link rel="stylesheet" href="../../assets/vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        /* CSS nền xám nhạt cho trang auth */
+        body { background-color: #f4f7f6; }
+        .auth-card { border-radius: 15px; border: none; }
+        .auth-input:focus { border-color: #3ee4db; box-shadow: 0 0 0 0.25rem rgba(62, 228, 219, 0.25); }
+    </style>
+</head>
+<body>
+    <div class="container d-flex justify-content-center align-items-center" style="min-height: 100vh;">
+        <div class="col-12 col-md-6 col-lg-5">
+            <div class="mb-3 text-center">
+                <a href="../../index.html" class="text-decoration-none text-dark fw-bold fs-4">
+                    <i class="fas fa-gamepad me-2" style="color: #2bd0d0;"></i>ShopGame
+                </a>
+            </div>
+
+            <div class="card auth-card shadow-lg p-4 p-md-5">
+                <h3 class="fw-bold text-center mb-4">ĐĂNG NHẬP</h3>
+                
+                <form id="login-form"> 
+                    
+                    <div id="login-error" class="alert alert-danger d-none py-2 text-center fw-bold" style="font-size: 0.9rem;">
+                        <i class="fas fa-exclamation-triangle me-1"></i>
+                        <span id="login-error-text">Sai tài khoản hoặc mật khẩu!</span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-secondary">Tên đăng nhập / Email</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-end-0"><i class="fas fa-user text-muted"></i></span>
+                            <input type="text" id="username" class="form-control auth-input border-start-0 ps-0" placeholder="Nhập tài khoản (VD: minh)" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-secondary">Mật khẩu</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-end-0"><i class="fas fa-lock text-muted"></i></span>
+                            <input type="password" id="password" class="form-control auth-input border-start-0 ps-0" placeholder="Nhập mật khẩu (VD: 123456)" required>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input border-secondary" id="rememberMe">
+                            <label class="form-check-label text-secondary" for="rememberMe">Ghi nhớ</label>
+                        </div>
+                        <a href="#" class="text-decoration-none fw-bold" style="color: #2bd0d0;">Quên mật khẩu?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-lg w-100 fw-bold text-dark shadow-sm mb-3" style="background-color: #3ee4db;">
+                        ĐĂNG NHẬP
+                    </button>
+                </form>
+
+                <div class="text-center text-secondary">
+                    Chưa có tài khoản? <a href="register.html" class="text-decoration-none fw-bold text-danger">Đăng ký ngay</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../../assets/js/config.js"></script>
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/main.js?v=3"></script>
+    <script>
+        document.getElementById('login-form').addEventListener('submit', async function(event) {
+            event.preventDefault();
+
+            const userVal = document.getElementById('username').value;
+            const passVal = document.getElementById('password').value;
+            const errorBox = document.getElementById('login-error');
+            const btnSubmit = document.querySelector('button[type="submit"]');
+
+            // Vô hiệu hóa nút trong khi xử lý
+            btnSubmit.disabled = true;
+            btnSubmit.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Đang xử lý...';
+
+            try {
+                // Cố gắng đăng nhập qua backend
+                const response = await loginUser(userVal, passVal);
+                errorBox.classList.add('d-none');
+
+                window.location.href = "../../index.html";
+            } catch (err) {
+                console.error("Login error:", err);
+
+                const textEl = document.getElementById('login-error-text');
+                let msg = "Sai tài khoản hoặc mật khẩu!";
+                if (err && err.payload && typeof err.payload === 'object' && err.payload.message) {
+                    msg = String(err.payload.message);
+                } else if (err && err.status === 400) {
+                    msg = "Dữ liệu không hợp lệ (400).";
+                } else if (err && err.status === 401) {
+                    msg = "Sai tài khoản hoặc mật khẩu (401).";
+                } else if (err && typeof err.message === 'string' && /failed to fetch|networkerror|cors/i.test(err.message)) {
+                    msg = "Không gọi được backend (có thể BE chưa chạy hoặc bị CORS). Hãy mở FE bằng http://localhost:<port> (không phải file://) và bật CORS cho origin FE.";
+                }
+                if (textEl) textEl.innerText = msg;
+
+                errorBox.classList.remove('d-none');
+                btnSubmit.disabled = false;
+                btnSubmit.innerHTML = 'ĐĂNG NHẬP';
+            }
+        });
+    </script>
+</body>
+</html>

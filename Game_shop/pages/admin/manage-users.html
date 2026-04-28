@@ -1,0 +1,132 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <title>Quản lý Người dùng - ShopGame Admin</title>
+    <link rel="stylesheet" href="../../assets/vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body { background-color: #f4f7f6; }
+        .admin-sidebar { background-color: #1a252f; border-radius: 15px; min-height: 80vh; }
+        .admin-nav .nav-link { color: #b8c2cc; font-weight: bold; margin-bottom: 5px; border-radius: 10px; transition: 0.3s; }
+        .admin-nav .nav-link:hover { background-color: #2c3e50; color: #fff; }
+        .admin-nav .nav-link.active { background-color: #3ee4db; color: #1a252f !important; }
+        .table > :not(caption) > * > * { padding: 1rem 0.5rem; vertical-align: middle; }
+    </style>
+</head>
+<body>
+    <div class="container-fluid mt-4 mb-3 px-4 d-flex justify-content-between">
+        <a href="../../index.html" class="text-decoration-none text-dark fw-bold fs-5">
+            <i class="fas fa-home me-2"></i>Về Trang chủ
+        </a>
+        <span class="fw-bold text-primary">Xin chào, Admin!</span>
+    </div>
+
+    <div class="container-fluid px-4 mb-5">
+        <div class="row g-4">
+            <div class="col-12 col-lg-3 col-xl-2">
+                <div class="admin-sidebar p-3 shadow-lg text-white h-100">
+                    <div class="text-center mb-4 mt-3">
+                        <i class="fas fa-user-shield" style="font-size: 3rem; color: #3ee4db;"></i>
+                        <h5 class="fw-bold mt-2">QUẢN TRỊ</h5>
+                    </div>
+                    <hr class="border-secondary mb-4">
+                    <div class="nav flex-column admin-nav">
+                        <a href="dashboard.html" class="nav-link py-3"><i class="fas fa-chart-line me-2 w-25 text-center"></i>Tổng quan</a>
+                        <a href="manage-accounts.html" class="nav-link py-3"><i class="fas fa-gamepad me-2 w-25 text-center"></i>Quản lý Nick</a>
+                        <a href="manage-users.html" class="nav-link active py-3"><i class="fas fa-users me-2 w-25 text-center"></i>Người dùng</a>
+                        <a href="transactions-deposit.html" class="nav-link py-3"><i class="fas fa-money-bill-wave me-2 w-25 text-center"></i>GD Nạp Tiền</a>
+                        <a href="transactions-buy.html" class="nav-link py-3"><i class="fas fa-shopping-cart me-2 w-25 text-center"></i>GD Mua Nick</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-9 col-xl-10">
+                <div class="card shadow-sm p-4 border-0 h-100" style="border-radius: 15px;">
+                    <h3 class="fw-bold mb-4" style="color: #2bd0d0;"><i class="fas fa-users-cog me-2"></i>DANH SÁCH THÀNH VIÊN</h3>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle border text-center mt-2">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Tài khoản</th>
+                                    <th>SĐT</th>
+                                    <th>Vai trò</th>
+                                    <th>Số dư hiện tại</th>
+                                    <th>Trạng thái</th>
+                                    <th>Hành động</th>
+                                </tr>
+                            </thead>
+                            <tbody id="user-table-body">
+                                <tr>
+                                    <td colspan="6" class="text-center text-secondary py-4">Dang tai...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Hàm Cấp Admin
+        function promoteAdmin(btn, username) {
+            if(confirm(`Xác nhận cấp quyền Admin cho '${username}'?`)) {
+                const row = btn.closest('tr');
+                const roleLabel = row.querySelector('.role-label');
+                roleLabel.classList.replace('bg-secondary', 'bg-danger');
+                roleLabel.innerHTML = '<i class="fas fa-user-shield me-1"></i>Admin';
+                btn.disabled = true;
+                btn.classList.replace('btn-outline-primary', 'btn-secondary');
+                alert(`Đã cấp quyền Admin cho ${username}`);
+            }
+        }
+
+        // 2. Hàm Cộng số dư
+        function addBalance(btn, username) {
+            const amount = prompt(`Nhập số tiền muốn cộng cho ${username}:`, "100000");
+            if (amount !== null && !isNaN(amount) && amount > 0) {
+                const balanceCell = btn.closest('tr').querySelector('.user-balance');
+                let current = parseInt(balanceCell.innerText.replace(/[^0-9]/g, ''));
+                balanceCell.innerText = (current + parseInt(amount)).toLocaleString('vi-VN') + 'đ';
+                alert("Cộng tiền thành công!");
+            }
+        }
+
+        // 3. Hàm Khóa/Mở khóa (Đã sửa lỗi không tìm thấy badge)
+        function toggleBan(btn, username) {
+            const row = btn.closest('tr');
+            const statusBadge = row.querySelector('.status-badge');
+            
+            if (statusBadge.classList.contains('bg-success')) {
+                if (confirm(`Bạn có chắc muốn KHÓA tài khoản '${username}'?`)) {
+                    statusBadge.classList.replace('bg-success', 'bg-danger');
+                    statusBadge.innerText = 'Bị khóa';
+                    btn.classList.replace('btn-outline-danger', 'btn-outline-warning');
+                    btn.innerHTML = '<i class="fas fa-unlock"></i>';
+                }
+            } else {
+                if (confirm(`Mở khóa cho tài khoản '${username}'?`)) {
+                    statusBadge.classList.replace('bg-danger', 'bg-success');
+                    statusBadge.innerText = 'Hoạt động';
+                    btn.classList.replace('btn-outline-warning', 'btn-outline-danger');
+                    btn.innerHTML = '<i class="fas fa-ban"></i>';
+                }
+            }
+        }
+
+        // Bảo vệ trang
+        document.addEventListener("DOMContentLoaded", function() {
+            if ((localStorage.getItem('role') || "").toUpperCase() !== 'ADMIN') {
+                alert("Bạn không có quyền vào trang này!");
+                window.location.href = "../../index.html";
+            }
+        });
+    </script>
+    <script src="../../assets/js/config.js?v=3"></script>
+    <script src="../../assets/js/api.js?v=3"></script>
+    <script src="../../assets/js/admin-users.js?v=4"></script>
+    <script src="../../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

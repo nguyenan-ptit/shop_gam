@@ -1,0 +1,129 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <title>Lịch sử nạp tiền - ShopGame</title>
+    <link rel="stylesheet" href="../../assets/vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body { background-color: #f4f7f6; }
+        .dashboard-card { border-radius: 15px; border: none; }
+        .nav-pills .nav-link { color: #495057; font-weight: bold; border-radius: 10px; margin-bottom: 5px; transition: 0.2s; }
+        .nav-pills .nav-link.active { background-color: #3ee4db; color: #000 !important; }
+        .nav-pills .nav-link:hover:not(.active) { background-color: #e9ecef; }
+        .table > :not(caption) > * > * { padding: 1rem 0.5rem; vertical-align: middle; }
+    </style>
+</head>
+<body>
+    <div class="container mt-4 mb-3">
+        <a href="../../index.html" class="text-decoration-none text-dark fw-bold fs-5">
+            <i class="fas fa-arrow-left me-2"></i>Quay lại trang chủ
+        </a>
+    </div>
+
+    <div class="container mb-5" style="max-width: 1300px;">
+        <div class="row g-4">
+            
+            <div class="col-12 col-lg-3">
+                <div class="card dashboard-card shadow-sm p-3 h-100">
+                    <div class="text-center mb-4 mt-2">
+                        <i class="fas fa-user-circle text-secondary" style="font-size: 5rem;"></i>
+                        <h4 id="display-username" class="fw-bold mt-2 text-dark">Đang tải...</h4>
+                        <span class="badge bg-success rounded-pill px-3 py-1">Thành viên VIP</span>
+                    </div>
+                    <hr class="text-secondary">
+                    
+                    <div class="nav flex-column nav-pills">
+                        <a href="profile.html" class="nav-link text-start py-3 text-dark">
+                            <i class="fas fa-id-card me-2 w-25 text-center"></i>Hồ sơ cá nhân
+                        </a>
+                        <a href="deposit.html" class="nav-link text-start py-3 text-dark">
+                            <i class="fas fa-wallet me-2 w-25 text-center"></i>Nạp tiền vào web
+                        </a>
+                        <a href="deposit-history.html" class="nav-link active text-start py-3 text-dark">
+                            <i class="fas fa-file-invoice-dollar me-2 w-25 text-center"></i>Lịch sử nạp tiền
+                        </a>
+                        <a href="history.html" class="nav-link text-start py-3 text-dark">
+                            <i class="fas fa-history me-2 w-25 text-center"></i>Lịch sử mua nick
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-9">
+                <div class="card dashboard-card shadow-sm p-4 p-md-5 h-100">
+                    <h3 class="fw-bold mb-4" style="color: #2bd0d0;">LỊCH SỬ NẠP TIỀN</h3>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle border text-center">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Mã GD</th>
+                                    <th>Phương Thức</th>
+                                    <th>Mã thẻ/Seri</th>
+                                    <th>Số Tiền</th>
+                                    <th>Thời Gian</th>
+                                    <th>Trạng Thái</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="fw-bold text-secondary">#NT9901</td>
+                                    <td class="fw-bold text-primary">Thẻ Viettel</td>
+                                    <td class="text-start" style="font-size: 0.85rem;">
+                                        <span class="text-secondary">Mã thẻ:</span> <span class="fw-bold text-dark">1234567890123</span><br>
+                                        <span class="text-secondary">Seri:</span> <span class="fw-bold text-dark">10000000000</span>
+                                    </td>
+                                    <td class="fw-bold text-success">+ 100,000đ</td>
+                                    <td class="text-secondary" style="font-size: 0.9rem;">03/03/2026<br>14:30</td>
+                                    <td><span class="badge bg-success px-3 py-2">Thành công</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold text-secondary">#NT9850</td>
+                                    <td class="fw-bold text-primary">Thẻ Vinaphone</td>
+                                    <td class="text-start" style="font-size: 0.85rem;">
+                                        <span class="text-secondary">Mã thẻ:</span> <span class="fw-bold text-dark">9876543210987</span><br>
+                                        <span class="text-secondary">Seri:</span> <span class="fw-bold text-dark">20000000000</span>
+                                    </td>
+                                    <td class="fw-bold text-danger">+ 50,000đ</td>
+                                    <td class="text-secondary" style="font-size: 0.9rem;">20/02/2026<br>20:45</td>
+                                    <td><span class="badge bg-danger px-3 py-2">Thẻ lỗi/Sai mã</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <nav aria-label="Page navigation" class="mt-4">
+                        <ul class="pagination justify-content-center">
+                            <li class="page-item disabled"><a class="page-link" href="#">Trước</a></li>
+                            <li class="page-item active"><a class="page-link" href="#" style="background-color: #2bd0d0; border-color: #2bd0d0;">1</a></li>
+                            <li class="page-item"><a class="page-link text-dark" href="#">Sau</a></li>
+                        </ul>
+                    </nav>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const username = localStorage.getItem('username');
+
+            if (isLoggedIn !== 'true') {
+                alert("Vui lòng đăng nhập để xem thông tin!");
+                window.location.href = "../auth/login.html";
+            } else {
+                const displayEl = document.getElementById('display-username');
+                if(displayEl) displayEl.innerText = username;
+            }
+        });
+    </script>
+    <script src="../../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="../../assets/js/config.js"></script>
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/main.js?v=3"></script>
+</body>
+</html>

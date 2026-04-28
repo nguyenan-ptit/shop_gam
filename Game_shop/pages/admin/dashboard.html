@@ -1,0 +1,85 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <title>Tổng quan Quản trị - ShopGame Admin</title>
+    <link rel="stylesheet" href="../../assets/vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body { background-color: #f4f7f6; }
+        .admin-sidebar { background-color: #1a252f; border-radius: 15px; min-height: 80vh; }
+        .admin-nav .nav-link { color: #b8c2cc; font-weight: bold; margin-bottom: 5px; border-radius: 10px; transition: 0.3s; }
+        .admin-nav .nav-link:hover { background-color: #2c3e50; color: #fff; }
+        .admin-nav .nav-link.active { background-color: #3ee4db; color: #1a252f !important; }
+        .stat-card { border-radius: 15px; border: none; transition: 0.3s; }
+    </style>
+</head>
+<body>
+    <div class="container-fluid mt-4 mb-3 px-4 d-flex justify-content-between text-dark">
+        <a href="../../index.html" class="text-decoration-none text-dark fw-bold fs-5"><i class="fas fa-home me-2"></i>Về Trang chủ</a>
+        <span class="fw-bold text-primary">Xin chào, Admin!</span>
+    </div>
+
+    <div class="container-fluid px-4 mb-5">
+        <div class="row g-4">
+            <div class="col-12 col-lg-3 col-xl-2">
+                <div class="admin-sidebar p-3 shadow-lg text-white h-100">
+                    <div class="text-center mb-4 mt-3">
+                        <i class="fas fa-user-shield" style="font-size: 3rem; color: #3ee4db;"></i>
+                        <h5 class="fw-bold mt-2">QUẢN TRỊ</h5>
+                    </div>
+                    <hr class="border-secondary mb-4">
+                    <div class="nav flex-column admin-nav">
+                        <a href="dashboard.html" class="nav-link active py-3"><i class="fas fa-chart-line me-2 w-25 text-center"></i>Tổng quan</a>
+                        <a href="manage-accounts.html" class="nav-link py-3"><i class="fas fa-gamepad me-2 w-25 text-center"></i>Quản lý Nick</a>
+                        <a href="manage-users.html" class="nav-link py-3"><i class="fas fa-users me-2 w-25 text-center"></i>Người dùng</a>
+                        <a href="transactions-deposit.html" class="nav-link py-3"><i class="fas fa-money-bill-wave me-2 w-25 text-center"></i>GD Nạp Tiền</a>
+                        <a href="transactions-buy.html" class="nav-link py-3"><i class="fas fa-shopping-cart me-2 w-25 text-center"></i>GD Mua Nick</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-9 col-xl-10">
+                <div class="row g-4 mb-4">
+                    <div class="col-md-3">
+                        <div class="card stat-card bg-primary text-white p-4">
+                            <h6>Doanh thu tháng</h6>
+                            <h3 id="stat-revenue-month" class="fw-bold m-0">...</h3>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card stat-card bg-success text-white p-4">
+                            <h6>Nick đã bán</h6>
+                            <h3 id="stat-sold-count" class="fw-bold m-0">...</h3>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card stat-card bg-info text-white p-4">
+                            <h6>Thành viên</h6>
+                            <h3 id="stat-members-count" class="fw-bold m-0">...</h3>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card stat-card bg-warning text-dark p-4">
+                            <h6>Nick còn lại</h6>
+                            <h3 id="stat-available-count" class="fw-bold m-0">...</h3>
+                        </div>
+                    </div>
+                </div>
+                <div id="dashboard-error" class="alert alert-danger d-none"></div>
+
+                <div class="card border-0 shadow-sm p-4" style="border-radius: 15px;">
+                    <h5 class="fw-bold mb-4 text-secondary">BIỂU ĐỒ TĂNG TRƯỞNG NICK ĐÃ BÁN</h5>
+                    <canvas id="salesChart" style="max-height: 400px;"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../../assets/js/config.js"></script>
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/admin-dashboard.js"></script>
+    <script src="../../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

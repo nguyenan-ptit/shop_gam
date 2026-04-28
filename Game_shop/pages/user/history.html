@@ -1,0 +1,421 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <title>Lịch sử mua nick - ShopGame</title>
+    <link rel="stylesheet" href="../../assets/vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body {
+            background-color: #f4f7f6;
+        }
+
+        .dashboard-card {
+            border-radius: 15px;
+            border: none;
+        }
+
+        .nav-pills .nav-link {
+            color: #495057;
+            font-weight: bold;
+            border-radius: 10px;
+            margin-bottom: 5px;
+            transition: 0.2s;
+        }
+
+        .nav-pills .nav-link.active {
+            background-color: #3ee4db;
+            color: #000 !important;
+        }
+
+        .nav-pills .nav-link:hover:not(.active) {
+            background-color: #e9ecef;
+        }
+
+        .table> :not(caption)>*>* {
+            padding: 1rem 0.5rem;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container mt-4 mb-3">
+        <a href="../../index.html" class="text-decoration-none text-dark fw-bold fs-5">
+            <i class="fas fa-arrow-left me-2"></i>Quay lại trang chủ
+        </a>
+    </div>
+
+    <div class="container mb-5" style="max-width: 1300px;">
+        <div class="row g-4">
+
+            <div class="col-12 col-lg-3">
+                <div class="card dashboard-card shadow-sm p-3 h-100">
+                    <div class="text-center mb-4 mt-2">
+                        <i class="fas fa-user-circle text-secondary" style="font-size: 5rem;"></i>
+                        <h4 id="display-username" class="fw-bold mt-2 text-dark">Đang tải...</h4>
+                        <span class="badge bg-success rounded-pill px-3 py-1">Thành viên VIP</span>
+                    </div>
+                    <hr class="text-secondary">
+
+                    <div class="nav flex-column nav-pills">
+                        <a href="profile.html" class="nav-link text-start py-3 text-dark">
+                            <i class="fas fa-id-card me-2 w-25 text-center"></i>Hồ sơ cá nhân
+                        </a>
+                        <a href="deposit.html" class="nav-link text-start py-3 text-dark">
+                            <i class="fas fa-wallet me-2 w-25 text-center"></i>Nạp tiền vào web
+                        </a>
+                        <a href="deposit-history.html" class="nav-link text-start py-3 text-dark">
+                            <i class="fas fa-file-invoice-dollar me-2 w-25 text-center"></i>Lịch sử nạp tiền
+                        </a>
+                        <a href="history.html" class="nav-link active text-start py-3 text-dark">
+                            <i class="fas fa-history me-2 w-25 text-center"></i>Lịch sử mua nick
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-9">
+                <div class="card dashboard-card shadow-sm p-4 p-md-5 h-100">
+                    <h3 class="fw-bold mb-4" style="color: #2bd0d0;">LỊCH SỬ MUA NICK</h3>
+
+                    <div class="row g-2 mb-4 p-3 rounded" style="background-color: #f8f9fa; border: 1px solid #dee2e6;">
+                        <div class="col-12 col-md-3">
+                            <label class="form-label text-secondary fw-bold" style="font-size: 0.85rem;">Chọn
+                                Game</label>
+                            <select id="filter-game" class="form-select form-select-sm py-2">
+                                <option value="" selected>Tất cả Game</option>
+                                <option value="Liên Quân Mobile">Liên Quân Mobile</option>
+                                <option value="Free Fire">Free Fire</option>
+                                <option value="Ngọc Rồng Online">Ngọc Rồng Online</option>
+                                <option value="PUBG Mobile">PUBG Mobile</option>
+
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label text-secondary fw-bold" style="font-size: 0.85rem;">Ngày giao
+                                dịch</label>
+                            <input id="filter-date" type="date" class="form-control form-control-sm py-2">
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label text-secondary fw-bold" style="font-size: 0.85rem;">Mức giá</label>
+                            <select id="filter-price" class="form-select form-select-sm py-2">
+                                <option value="" selected>Tất cả mức giá</option>
+                                <option value="under_100k">Dưới 100.000đ</option>
+                                <option value="100k_500k">Từ 100K - 500K</option>
+                                <option value="500k_1m">Từ 500K - 1 Triệu</option>
+                                <option value="over_1m">Trên 1 Triệu</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-3 d-flex align-items-end">
+                            <button id="btn-filter-history" class="btn btn-success btn-sm w-100 py-2 fw-bold"><i
+                                    class="fas fa-search me-1"></i>Lọc kết quả</button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle border text-center">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Mã Nick</th>
+                                    <th>Tựa Game</th>
+                                    <th>Giá Tiền</th>
+                                    <th>Ngày Mua</th>
+                                    <th>Trạng Thái</th>
+                                    <th>Thao Tác</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="fw-bold text-danger">#AOV0001</td>
+                                    <td class="fw-bold text-dark">Liên Quân Mobile</td>
+                                    <td class="fw-bold">420,000đ</td>
+                                    <td class="text-secondary">05/03/2026</td>
+                                    <td><span class="badge bg-success px-3 py-2">Thành công</span></td>
+                                    <td>
+                                        <button class="btn btn-sm text-dark fw-bold button-hover"
+                                            style="background-color: #3ee4db;" data-bs-toggle="modal"
+                                            data-bs-target="#miniInfoModal" data-acc="taikhoan_so_1"
+                                            data-pass="matkhaunick1">
+                                            <i class="fas fa-eye me-1"></i>Xem TT
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold text-danger">#FF9982</td>
+                                    <td class="fw-bold text-dark">Free Fire</td>
+                                    <td class="fw-bold">150,000đ</td>
+                                    <td class="text-secondary">28/02/2026</td>
+                                    <td><span class="badge bg-success px-3 py-2">Thành công</span></td>
+                                    <td>
+                                        <button class="btn btn-sm text-dark fw-bold button-hover"
+                                            style="background-color: #3ee4db;" data-bs-toggle="modal"
+                                            data-bs-target="#miniInfoModal" data-acc="nick_ff_vip"
+                                            data-pass="shopgame1234">
+                                            <i class="fas fa-eye me-1"></i>Xem TT
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <nav aria-label="Page navigation" class="mt-4">
+                        <ul class="pagination justify-content-center">
+                            <li class="page-item disabled"><a class="page-link" href="#">Trước</a></li>
+                            <li class="page-item active"><a class="page-link" href="#"
+                                    style="background-color: #2bd0d0; border-color: #2bd0d0;">1</a></li>
+                            <li class="page-item"><a class="page-link text-dark" href="#">Sau</a></li>
+                        </ul>
+                    </nav>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="modal fade" id="miniInfoModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header border-0 text-white" style="background-color: #2bd0d0; padding: 10px 15px;">
+                    <h6 class="modal-title fw-bold m-0"><i class="fas fa-key me-2"></i>Thông tin đăng nhập</h6>
+                    <button type="button" class="btn-close btn-close-white" style="font-size: 0.7rem;"
+                        data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-3">
+                    <div class="mb-3">
+                        <label class="text-secondary fw-bold" style="font-size: 0.8rem;">Tài khoản:</label>
+                        <div class="input-group input-group-sm">
+                            <input type="text" id="modal-acc-value" class="form-control fw-bold text-primary bg-white"
+                                readonly>
+                            <button class="btn btn-outline-secondary" type="button"
+                                onclick="copyToClipboard('modal-acc-value', this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <label class="text-secondary fw-bold" style="font-size: 0.8rem;">Mật khẩu:</label>
+                        <div class="input-group input-group-sm">
+                            <input type="text" id="modal-pass-value" class="form-control fw-bold text-danger bg-white"
+                                readonly>
+                            <button class="btn btn-outline-secondary" type="button"
+                                onclick="copyToClipboard('modal-pass-value', this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function escapeHtml(v) {
+            return String(v == null ? "" : v)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function jsQuote(v) {
+            return String(v == null ? "" : v)
+                .replace(/\\/g, "\\\\")
+                .replace(/'/g, "\\'");
+        }
+
+        function normalizeText(v) {
+            return String(v == null ? "" : v).trim().toLowerCase();
+        }
+
+        function parsePriceValue(v) {
+            const n = Number(String(v == null ? "" : v).replace(/[^\d]/g, ""));
+            return Number.isFinite(n) ? n : 0;
+        }
+
+        function extractDateYmd(v) {
+            const raw = String(v == null ? "" : v).trim();
+            if (!raw) return "";
+
+            if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
+
+            const match = raw.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
+            if (!match) return "";
+
+            const day = match[1].padStart(2, "0");
+            const month = match[2].padStart(2, "0");
+            let year = match[3];
+
+            if (year.length === 2) year = "20" + year;
+
+            return `${year}-${month}-${day}`;
+        }
+
+        function inPriceRange(price, range) {
+            if (!range) return true;
+            if (range === "under_100k") return price < 100000;
+            if (range === "100k_500k") return price >= 100000 && price <= 500000;
+            if (range === "500k_1m") return price > 500000 && price <= 1000000;
+            if (range === "over_1m") return price > 1000000;
+            return true;
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const historyTable = document.querySelector("tbody");
+            const displayUsername = document.getElementById("display-username");
+            const filterGame = document.getElementById("filter-game");
+            const filterDate = document.getElementById("filter-date");
+            const filterPrice = document.getElementById("filter-price");
+            const filterBtn = document.getElementById("btn-filter-history");
+            const userIdRaw = localStorage.getItem("userId");
+            const userId = userIdRaw == null ? "" : String(userIdRaw).trim();
+            const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
+
+            if (!isLoggedIn || !userId) {
+                alert("Vui lòng đăng nhập để xem thông tin!");
+                window.location.href = "../auth/login.html";
+                return;
+            }
+
+            if (displayUsername) {
+                displayUsername.innerText = localStorage.getItem("username") || "Khách hàng";
+            }
+
+            const key = `buy_history_user_${userId}`;
+            let history = [];
+            try {
+                const parsed = JSON.parse(localStorage.getItem(key) || "[]");
+                history = Array.isArray(parsed) ? parsed : [];
+            } catch {
+                history = [];
+            }
+
+            function renderRows(items, isFiltered) {
+                if (!Array.isArray(items) || !items.length) {
+                    historyTable.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="py-5 text-secondary">
+                            <i class="fas fa-box-open d-block fs-1 mb-2"></i>
+                            ${isFiltered ? "Không có giao dịch phù hợp bộ lọc." : "Bạn chưa mua tài khoản nào."}
+                        </td>
+                    </tr>`;
+                    return;
+                }
+
+                const html = items.map(function (item) {
+                    const gameName = escapeHtml(item && item.gameName ? item.gameName : "Liên Quân Mobile");
+                    const price = escapeHtml(item && item.price ? item.price : "---");
+                    const date = escapeHtml(item && item.date ? item.date : "---");
+                    const id = escapeHtml(item && item.id ? item.id : "");
+                    const tk = jsQuote(item && item.tk ? item.tk : "");
+                    const mk = jsQuote(item && item.mk ? item.mk : "");
+                    const orderId = Number(item && item.orderId ? item.orderId : 0) || 0;
+
+                    return `
+                    <tr>
+                        <td class="fw-bold text-danger">#${id}</td>
+                        <td class="fw-bold text-dark">${gameName}</td>
+                        <td class="fw-bold text-success">${price}</td>
+                        <td class="text-secondary" style="font-size: 0.9rem;">${date}</td>
+                        <td><span class="badge bg-success px-3 py-2">Thành công</span></td>
+                        <td>
+                            <button class="btn btn-sm text-dark fw-bold"
+                                    style="background-color: #3ee4db;"
+                                    onclick="showMiniModal('${tk}', '${mk}', ${orderId})">
+                                <i class="fas fa-eye me-1"></i>Xem TT
+                            </button>
+                        </td>
+                    </tr>`;
+                }).join("");
+
+                historyTable.innerHTML = html;
+            }
+
+            function applyFilters() {
+                const selectedGame = normalizeText(filterGame ? filterGame.value : "");
+                const selectedDate = filterDate ? filterDate.value : "";
+                const selectedPriceRange = filterPrice ? filterPrice.value : "";
+
+                const filtered = history.filter(function (item) {
+                    const gameName = normalizeText(item && item.gameName ? item.gameName : "");
+                    const itemDate = extractDateYmd(item && item.date ? item.date : "");
+                    const priceNumber = parsePriceValue(item && item.price ? item.price : "");
+
+                    const byGame = !selectedGame || gameName === selectedGame;
+                    const byDate = !selectedDate || itemDate === selectedDate;
+                    const byPrice = inPriceRange(priceNumber, selectedPriceRange);
+
+                    return byGame && byDate && byPrice;
+                });
+
+                renderRows(filtered, true);
+            }
+
+            renderRows(history, false);
+
+            if (filterBtn) {
+                filterBtn.addEventListener("click", function () {
+                    applyFilters();
+                });
+            }
+        });
+
+        async function showMiniModal(tk, mk, orderId) {
+            let username = String(tk || "");
+            let password = String(mk || "");
+
+            if ((!username || !password) && orderId) {
+                try {
+                    const userId = String(localStorage.getItem("userId") || "").trim();
+                    if (userId && globalThis.api && typeof globalThis.api.get === "function") {
+                        const path = `/users/${encodeURIComponent(userId)}/transactions/${encodeURIComponent(String(orderId))}/account`;
+                        const creds = await globalThis.api.get(path);
+                        username = String((creds && (creds.username || creds.accUsername || creds.accountUsername)) || username || "");
+                        password = String((creds && (creds.password || creds.accPassword || creds.accountPassword)) || password || "");
+
+                        try {
+                            const key = `buy_history_user_${userId}`;
+                            const parsed = JSON.parse(localStorage.getItem(key) || "[]");
+                            const list = Array.isArray(parsed) ? parsed : [];
+                            const idx = list.findIndex(x => Number(x && x.orderId) === Number(orderId));
+                            if (idx >= 0) {
+                                list[idx].tk = username;
+                                list[idx].mk = password;
+                                localStorage.setItem(key, JSON.stringify(list));
+                            }
+                        } catch { }
+                    }
+                } catch (err) {
+                    console.warn("Load account credentials failed:", err);
+                }
+            }
+
+            document.getElementById("modal-acc-value").value = username;
+            document.getElementById("modal-pass-value").value = password;
+
+            const myModal = new bootstrap.Modal(document.getElementById("miniInfoModal"));
+            myModal.show();
+        }
+
+        function copyToClipboard(inputId, btnElement) {
+            const copyText = document.getElementById(inputId);
+            copyText.select();
+            navigator.clipboard.writeText(copyText.value);
+
+            const originalHTML = btnElement.innerHTML;
+            btnElement.innerHTML = '<i class="fas fa-check"></i>';
+            btnElement.classList.replace("btn-outline-secondary", "btn-success");
+
+            setTimeout(function () {
+                btnElement.innerHTML = originalHTML;
+                btnElement.classList.replace("btn-success", "btn-outline-secondary");
+            }, 1500);
+        }
+    </script>
+    <script src="../../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="../../assets/js/config.js"></script>
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/main.js?v=3"></script>
+</body>
+
+</html>

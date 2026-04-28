@@ -1,0 +1,190 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <title>ShopGame</title>
+    <link rel="stylesheet" href="assets/vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel='icon' type="images/jpeg" href="assets/img/2.png">
+    <link rel="stylesheet" href="assets/css/style.css?v=2">
+
+</head>
+
+<body>
+    <div class="header-wrapper sticky-top" style="background-color: #ffffff; padding: 30px 0;">
+
+        <div class="container-fluid px-5 d-flex justify-content-between align-items-center"
+            style="max-width: 1500px; font-size: 20px;">
+
+            <a href="index.html" class="text-decoration-none">
+                <h1 class="logo-text" style="color: rgb(80, 8, 13);">ShopGame</h1>
+            </a>
+
+            <ul class="d-flex align-items-center gap-5 mb-0 list-unstyled">
+                <li><a href="index.html" class="text-decoration-none text-dark fw-bold">Trang chủ</a></li>
+                <li><a href="pages/user/deposit.html" class="text-decoration-none text-dark fw-bold">Nạp Tiền</a></li>
+                <li><a href="https://www.facebook.com/ng.v.an8205/" class="text-decoration-none text-dark fw-bold">Hỗ Trợ</a></li>
+
+                <div id="guest-menu" class="d-flex gap-3"> <a href="pages/auth/login.html"
+                        class="btn btn-outline-dark rounded-pill px-4">
+                        <i class="fas fa-user me-2"></i>Đăng Nhập
+                    </a>
+                    <a href="pages/auth/register.html" class="btn btn-dark rounded-pill px-4">
+                        <i class="fas fa-user-plus me-2"></i>Đăng Ký
+                    </a>
+                </div>
+
+                <div id="user-menu" class="dropdown d-none"> <button
+                        class="btn btn-outline-dark rounded-pill px-4 dropdown-toggle" type="button"
+                        data-bs-toggle="dropdown">
+                        <i class="fas fa-user-circle fs-5 me-2 text-success"></i>
+                        <span id="user-greeting" class="fw-bold">Xin chào!</span>
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
+                        <li><a class="dropdown-item py-2" href="pages/user/profile.html"><i
+                                    class="fas fa-id-card me-2 text-secondary"></i>Thông tin tài khoản</a></li>
+                        <li><a class="dropdown-item py-2" href="pages/user/deposit.html"><i
+                                    class="fas fa-wallet me-2 text-secondary"></i>Nạp tiền</a></li>
+                        <li><a class="dropdown-item py-2" href="pages/user/history.html"><i
+                                    class="fas fa-history me-2 text-secondary"></i>Lịch sử mua nick</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+
+                        <li><a id="btn-logout" class="dropdown-item py-2 text-danger fw-bold" href="#"><i
+                                    class="fas fa-sign-out-alt me-2"></i>Đăng xuất</a></li>
+                    </ul>
+                </div>
+            </ul>
+
+        </div>
+    </div>
+    <div class='header-wapper' style="background-color: #edf9f8; padding: 30px 0;">
+        <div class="container" style="max-width: 1500px;margin: 0 auto">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb fs-5 mb-0">
+                    <li class="breadcrumb-item">
+
+                        <a href="index.html" class="text-decoration-none text-dark fw-bold">
+                            <i class="fas fa-home me-1"></i> Trang chủ
+                        </a>
+                    </li>
+                    <li class="breadcrumb-item">
+                        <a href="pubg.html" class="text-decoration-none breadcrumb-item active" aria-current="page">
+                            <i class="fas fa-gamepad me-1"></i> Nick PUBG Mobile
+                        </a>
+                    </li>
+
+                </ol>
+
+            </nav>
+        </div>
+
+    </div>
+    <div class="container mb-5" style="max-width: 1500px; margin: 0 auto">
+        <div class="card-shadow-sm border-0 p-4" style="background-color: #f8f9fa;">
+            <div class="row g-3 align-items-end">
+                <div class="col-12  col-lg-3">
+                    <label class="form-label fw-bold text-secondary">Tìm kiếm Nick</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white"><i class="fas fa-search text-muted"></i></span>
+                        <input type="text" class="form-control border-start-0 ps-1" placeholder="Mã nick">
+                    </div>
+                </div>
+                <div class="col-12 col-lg-3">
+                    <label class="form-label fw-bold text-secondary">Lọc theo giá</label>
+                    <div class="form-select-wrapper">
+                        <select class="form-select ">
+                            <option value="" selected>Chọn tất cả</option>
+                            <option value="duoi100k">Dưới 100K</option>
+                            <option value="100k200k">Từ 100K - 200K</option>
+                            <option value="200k500k">Từ 200K- 500K</option>
+                            <option value="tren500k">Trên 500K</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-12  col-lg-3">
+                    <label class="form-label fw-bold text-secondary">Sắp xếp theo giá</label>
+                    <div class="form-select-wrapper">
+                        <select class="form-select">
+                            <option value="" selected>Chọn tất cả</option>
+                            <option value="asc">Giá từ thấp đến cao</option>
+                            <option value="desc">Giá từ cao đến thấp</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-1">
+                    <button class="btn btn-success  w-100">Tìm kiếm</button>
+                </div>
+                <div class="col-12 col-lg-1">
+                    <button class="btn btn-warning w-100">Xóa bộ lọc</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container mb-5" style="max-width: 1500px; margin: 0 auto;">
+        <div id="account-list" class="row g-4">
+        </div>
+    </div>
+
+    </div>
+
+    <footer class="bg-dark text-light pt-5 pb-4 mt-5">
+        <div class="container">
+            <div class="row text-md-start text-center">
+
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-uppercase fw-bold mb-3" style="color: #3ee4db;">ShopGame</h5>
+                    <p class="text-secondary lh-lg">
+                        Hệ thống bán nick game tự động, uy tín, giá rẻ hàng đầu Việt Nam. Giao dịch nhanh chóng, an
+                        toàn và bảo mật 100%.
+                    </p>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-uppercase fw-bold mb-3">Liên Kết</h5>
+                    <ul class="list-unstyled lh-lg">
+                        <li><a href="index.html" class="text-secondary text-decoration-none footer-link">Trang
+                                Chủ</a></li>
+                        <li><a href="shop.html" class="text-secondary text-decoration-none footer-link">Nạp Tiền</a>
+                        </li>
+                        <li><a href="contact.html" class="text-secondary text-decoration-none footer-link">Hỗ Trợ -
+                                CSKH</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-uppercase fw-bold mb-3">Liên Hệ</h5>
+                    <ul class="list-unstyled text-secondary lh-lg">
+                        <li><i class="fas fa-map-marker-alt me-2"></i>Hà Nội, Việt Nam</li>
+                        <li><i class="fas fa-envelope me-2"></i>admin@shopgame.com</li>
+                        <li><i class="fas fa-phone me-2"></i>0123.456.789</li>
+                    </ul>
+                    <div class="mt-3">
+                        <a href="#" class="text-secondary me-3 fs-4 footer-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-secondary me-3 fs-4 footer-link"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="text-secondary fs-4 footer-link"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+            </div>
+
+            <hr class="text-secondary border-secondary">
+            <div class="text-center text-secondary mt-3">
+                <p class="mb-0">&copy; 2026 ShopGame. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script>
+        // Prevent main.js from auto-loading the generic list on this page (we use products-page.js instead).
+        globalThis.__APP_PAGE__ = Object.assign({}, globalThis.__APP_PAGE__, { disableAutoListInit: true });
+    </script>
+    <script src="assets/js/main.js?v=5"></script>
+    <script src="assets/js/products-page.js?v=11"></script>
+</body>
+
+</html>
